@@ -2,818 +2,363 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Responsible School — A New Paradigm in School Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3eadb">
+<title>The Responsible School | Responsibility starts with the adults</title>
+<meta name="description" content="A whole-school framework by Michael Entrekin, MEd, LPC. Read the book, or bring professional development to your school.">
+<link rel="canonical" href="https://www.theresponsibleschool.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Responsible School">
+<meta property="og:description" content="Responsibility starts with the adults. Read the book, or bring professional development to your school.">
+<meta property="og:url" content="https://www.theresponsibleschool.com/">
+<meta property="og:image" content="https://www.theresponsibleschool.com/book-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 32V16a14 14 0 0 1 28 0v16z' fill='%2315342b'/%3E%3Cpath d='M10 32V20a6 6 0 0 1 12 0v12z' fill='%23f4ecdd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink:     #1a1a1a;
-    --slate:   #2e3a47;
-    --warm:    #f7f4ef;
-    --rule:    #d8d2c8;
-    --accent:  #c04a2d;
-    --accent2: #4a7c8e;
-    --gold:    #b89750;
-    --mid:     #6b7280;
-    --white:   #ffffff;
-  }
+:root{color-scheme:light;--ink:#15342b;--dim:#33483f;--oak:#6b3a14;--wash:linear-gradient(90deg,rgb(252 243 228/.92),rgb(252 243 228/.78) 36%,rgb(252 243 228/0) 62%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+html{background:#efe5d4}
+body{margin:0;color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+/* Backgrounds stay put; the page scrolls over them and they cross-fade by section */
+.bg{position:fixed;inset:0;height:100lvh;z-index:-1;pointer-events:none}
+.bg i{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;background:center/cover no-repeat}
+.bg i.on{opacity:1}
+.bg [data-n=room]{background-image:var(--wash),url(bg-room.webp?2);background-position:0 0,50% 60%;opacity:1}
+.bg [data-n=board]{background-image:linear-gradient(rgb(250 243 231/.12),rgb(250 243 231/.12)),url(bg-board.webp?2);background-position:0 0,40% 50%}
+.bg [data-n=hall]{background-image:linear-gradient(rgb(250 243 231/.06),rgb(250 243 231/.06)),url(bg-hall.webp?2);background-position:0 0,50% 42%}
+h1,h2,h3,.brand,summary,blockquote,q{font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(40px,4.9vw,62px);letter-spacing:-.018em;margin:0 0 24px}
+h2{font-size:clamp(31px,3.3vw,42px);letter-spacing:-.012em;margin:0 0 18px}
+h3{font-size:23px;margin:0 0 10px}
+p{margin:0 0 16px;max-width:60ch}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+img,svg{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:auto}
+.band{padding:clamp(64px,9vw,130px) max(5vw,20px)}
+.lead{font-size:clamp(18px,1.5vw,20px);color:var(--dim)}
+/* Glass: clear cream, blurred, no frame */
+.glass,.steps li,details,.who>div,form{position:relative;background:linear-gradient(118deg,rgb(255 255 255/.55),rgb(255 255 255/.12) 22%,transparent 36%,transparent 56%,rgb(255 255 255/.26) 68%,rgb(255 255 255/.06) 78%,transparent),rgb(252 245 233/.66);-webkit-backdrop-filter:blur(12px) saturate(140%) brightness(1.08);backdrop-filter:blur(12px) saturate(140%) brightness(1.08);box-shadow:0 28px 54px -20px rgb(52 34 16/.5),0 3px 12px rgb(52 34 16/.12),inset 0 30px 44px -34px rgb(255 255 255/.9);border-radius:32px}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,rgb(255 255 255/.95),rgb(255 255 255/.22) 24%,rgb(255 255 255/.1) 52%,rgb(255 255 255/.3) 80%,rgb(255 255 255/.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+:focus-visible{outline:2px solid var(--oak);outline-offset:4px;border-radius:4px}
 
-  body {
-    font-family: 'Inter', sans-serif;
-    font-weight: 400; font-size: 16px;
-    line-height: 1.7; color: var(--ink);
-    background: var(--warm);
-  }
+header{position:sticky;top:0;z-index:5;background:rgb(251 246 237/.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgb(21 52 43/.1);padding:13px max(5vw,20px)}
+header .wrap{display:flex;align-items:center;gap:8px 32px}
+.brand{font-size:21px;text-decoration:none;margin-right:auto}
+header nav{display:flex;align-items:center;gap:30px;font-size:16px}
+header nav a:not(.btn){text-decoration:none;padding:10px 0}
+header nav a:not(.btn):hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:999px;color:var(--ink);font:500 16px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,transform .15s;position:relative;background:linear-gradient(180deg,rgb(255 255 255/.8),rgb(255 255 255/.3) 46%,rgb(255 255 255/.2) 54%,rgb(255 255 255/.55));-webkit-backdrop-filter:blur(12px) saturate(140%) brightness(1.08);backdrop-filter:blur(12px) saturate(140%) brightness(1.08);border:0;box-shadow:0 12px 22px -10px rgb(52 34 16/.5),0 1px 4px rgb(52 34 16/.22),0 0 0 1px rgb(21 52 43/.16),inset 0 2px 1px #fff,inset 0 -8px 12px -8px #fff}
+.btn:hover{background-color:rgb(255 255 255/.5)}
+.btn:active{transform:scale(.98)}
 
-  /* NAV */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: #0d0d0d;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 2rem; height: 52px;
-  }
-  .nav-brand {
-    font-family: 'DM Mono', monospace; font-size: 0.75rem;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    color: rgba(255,255,255,0.65);
-  }
-  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-  .nav-links a {
-    font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
-    color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s;
-  }
-  .nav-links a:hover { color: #fff; }
+header .btn{white-space:nowrap;min-height:44px;padding:8px 18px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
 
-  /* HERO */
-  .hero {
-    background: #0d0d0d; color: var(--white);
-    padding: 7rem 2rem 6rem; text-align: center;
-  }
-  .hero-eyebrow {
-    font-family: 'DM Mono', monospace; font-size: 0.72rem;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 1.5rem;
-  }
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.8rem, 6vw, 5.2rem); font-weight: 900;
-    line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 1.5rem;
-  }
-  .hero h1 em { font-style: italic; color: var(--gold); }
-  .hero-sub {
-    font-size: 1.15rem; font-weight: 300; color: rgba(255,255,255,0.75);
-    max-width: 560px; margin: 0 auto 2rem; line-height: 1.6;
-  }
-  .hero-author {
-    font-size: 1rem; font-weight: 300; letter-spacing: 0.04em;
-    color: #fff; margin-bottom: 3rem;
-  }
+.hero{padding:clamp(36px,4.5vw,64px) max(5vw,20px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .say{align-self:center;padding-bottom:clamp(36px,4.5vw,64px)}
+.hero .lead{max-width:47ch}
+.hero .row{margin-top:32px}
+.mybook{margin:0;padding-bottom:clamp(36px,4.5vw,64px);display:grid;justify-items:center;position:relative}
+.mybook::before{content:"";position:absolute;inset:-6% 0 4%;background:radial-gradient(closest-side,rgb(255 250 240/.75),rgb(255 250 240/.3) 55%,transparent);pointer-events:none}
+.tome{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;height:min(calc(100vh - 250px),560px);min-height:360px;aspect-ratio:900/1392;transform:rotate(3deg);transition:transform .35s;filter:drop-shadow(0 4px 5px rgb(40 24 10/.4)) drop-shadow(18px 28px 28px rgb(40 24 10/.45))}
+.tome:hover{transform:rotate(1.5deg) scale(1.012)}
+.tome::before{content:"";position:absolute;inset:5px -9px -8px 8px;border-radius:2px 5px 5px 3px;background:repeating-linear-gradient(90deg,#d9cfbd 0 1px,#b7ab96 1px 2px);box-shadow:inset 0 -9px 8px -6px rgb(0 0 0/.35),2px 2px 0 #17171a}
+.tome img{position:relative;display:block;width:100%;height:100%;border-radius:3px 6px 6px 3px;filter:brightness(1.18)}
+.tome::after{content:"";position:absolute;inset:0;border-radius:3px 6px 6px 3px;pointer-events:none;background:linear-gradient(90deg,rgb(255 255 255/.2),transparent 1.2%,rgb(0 0 0/.35) 3.6%,rgb(255 255 255/.13) 4.8%,transparent 8%),linear-gradient(122deg,rgb(255 255 255/.2),rgb(255 255 255/.05) 32%,transparent 52%);box-shadow:inset 0 1px 0 rgb(255 255 255/.32),inset -1px 0 0 rgb(255 255 255/.16)}
+.tome:focus-visible{outline:2px solid var(--ink);outline-offset:14px;border-radius:6px}
+.mybook .row{margin-top:34px;position:relative;justify-content:center}
+.stage{display:grid;justify-items:center;align-items:end;position:relative}
+.stage>*{grid-area:1/1}
+.about{width:min(100%,460px);padding:24px 30px 24px;margin-bottom:-20px;background-color:rgb(251 246 237/.84);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);visibility:hidden;opacity:0;clip-path:inset(100% 0 0 0 round 32px);transform:translateY(26px);transition:clip-path .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .5s}
+.about.open{visibility:visible;opacity:1;clip-path:inset(-70px -70px -70px -70px round 32px);transform:none;transition-delay:0s}
+.about h2{font-size:26px;line-height:1.15;margin:0 0 10px}
+.about p{font-size:16px;line-height:1.5;margin:0 0 10px}
+.about p:last-child{margin:0}
+#expand{min-width:112px}
+.mybook .btn{background-color:rgb(252 245 233/.84)}
 
-  .tier-strip {
-    display: grid; grid-template-columns: repeat(4,1fr);
-    max-width: 900px; margin: 0 auto;
-    border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden;
-  }
-  .tier-cell {
-    padding: 1.4rem 1.2rem;
-    border-right: 1px solid rgba(255,255,255,0.1); text-align: center;
-  }
-  .tier-cell:last-child { border-right: none; }
-  .tier-label {
-    font-family: 'DM Mono', monospace; font-size: 0.65rem;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--gold); display: block; margin-bottom: 0.35rem;
-  }
-  .tier-name {
-    font-family: 'Playfair Display', serif; font-size: 1.05rem;
-    font-weight: 700; color: #fff; display: block; margin-bottom: 0.5rem;
-  }
-  .tier-desc { font-size: 0.72rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.pad{padding:clamp(26px,3.4vw,44px)}
+.pad>:last-child{margin-bottom:0}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:16px;align-items:start}
+.layers{display:grid;gap:16px}
 
-  /* SECTIONS */
-  section { padding: 5rem 2rem; max-width: 860px; margin: 0 auto; }
-  section + section { border-top: 1px solid var(--rule); }
+summary{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding:22px 62px 22px 30px;font-size:26px;cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary span{font:400 16px/1.35 Figtree,system-ui,sans-serif;color:var(--oak)}
+summary::before,summary::after{content:"";position:absolute;right:30px;top:50%;width:15px;height:1px;background:var(--ink);transition:transform .2s}
+summary::after{transform:rotate(90deg)}
+details[open] summary::after{transform:none}
+.in{padding:0 30px 30px}
+.in>p{color:var(--dim)}
+.in ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.in li b{display:block;font-weight:600}
+.more{margin:28px 0 0}
 
-  .section-eyebrow {
-    font-family: 'DM Mono', monospace; font-size: 0.68rem;
-    letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--accent); display: block; margin-bottom: 1rem;
-  }
+.band+.band{padding-top:0}
+.ask .wrap{text-align:center;padding:clamp(40px,6vw,80px) clamp(22px,5vw,64px)}
+.ask small{display:block;font-size:16px;color:var(--dim);margin-bottom:8px}
+.ask q{display:block;quotes:none}
+.ask .them q{font-size:clamp(22px,2.2vw,28px);color:var(--dim)}
+.ask .us{margin-top:40px}
+.ask .us q{font-size:clamp(38px,5vw,64px);letter-spacing:-.018em}
+.ask p{margin:32px auto 0}
 
-  h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
-    line-height: 1.1; letter-spacing: -0.02em;
-    color: var(--slate); margin-bottom: 1.5rem;
-  }
-  h2 em { font-style: italic; color: var(--accent); }
+.calm{width:100%;height:clamp(70px,9vw,120px);margin:28px 0 0}
+.who{margin-top:16px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who>div{padding:28px 26px 30px}
+.who p{margin:0;color:var(--dim)}
+.bowen{margin-top:16px;gap:clamp(20px,4vw,64px);padding:clamp(28px,4vw,48px)}
+.bowen h3{font-size:clamp(26px,2.6vw,33px)}
+.bowen .lead{color:var(--ink)}
+.src{font-size:15px;color:var(--dim)}
 
-  h3 {
-    font-family: 'Playfair Display', serif; font-size: 1.3rem;
-    font-weight: 700; color: var(--slate); margin: 2.5rem 0 0.75rem;
-  }
+.book .split{align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(24px,4vw,48px)}
 
-  p { color: #3a3a3a; margin-bottom: 1rem; font-size: 1rem; line-height: 1.75; }
-  p:last-child { margin-bottom: 0; }
+.book blockquote{margin:0 0 20px;font-size:25px;font-style:italic}
 
-  .lead { font-size: 1.15rem; font-weight: 300; color: var(--slate); line-height: 1.7; margin-bottom: 1.5rem; }
+.book .btn{margin-top:14px}
 
-  .principle {
-    background: #0d0d0d; color: #fff; border-radius: 8px;
-    padding: 2rem 2.5rem; margin: 2.5rem 0;
-    font-size: 1rem; line-height: 1.7; font-weight: 300;
-  }
-  .principle strong {
-    font-weight: 600; color: var(--gold); font-family: 'DM Mono', monospace;
-    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
-    display: block; margin-bottom: 0.6rem;
-  }
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 
-  blockquote {
-    border-left: 3px solid var(--accent); padding: 0.75rem 1.5rem;
-    margin: 1.5rem 0; font-style: italic; color: var(--slate); font-size: 1rem;
-  }
+.steps li{padding:28px 24px 32px}
 
-  /* CARDS */
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem; margin: 2rem 0; }
-  .card { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 1.5rem; }
-  .card-num {
-    font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em;
-    color: var(--accent); text-transform: uppercase; display: block; margin-bottom: 0.5rem;
-  }
-  .card h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--slate); margin-bottom: 0.5rem; }
-  .card p { font-size: 0.88rem; color: var(--mid); margin: 0; line-height: 1.6; }
+.steps p{margin:0;font-size:16px;line-height:1.55;color:var(--dim)}
 
-  /* PARENT CALLOUT */
-  .parent-callout {
-    background: #fff; border: 1px solid var(--rule);
-    border-left: 3px solid var(--accent2);
-    border-radius: 0 8px 8px 0;
-    padding: 1.25rem 1.5rem; margin: 2rem 0;
-  }
-  .parent-callout-label {
-    font-family: 'DM Mono', monospace; font-size: 0.65rem;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--accent2); display: block; margin-bottom: 0.5rem;
-  }
-  .parent-callout p { font-size: 0.9rem; color: #3a3a3a; margin: 0; line-height: 1.65; }
+.talk .split{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.mail{font-weight:500;font-size:18px;overflow-wrap:anywhere}
+form{padding:clamp(22px,3vw,38px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form>*{grid-column:1/-1}
+form .half{grid-column:auto}
+label{font-weight:500;display:grid;gap:6px;font-size:15px}
+input,select,textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid rgb(21 52 43/.55);border-radius:18px;box-shadow:inset 0 2px 5px rgb(52 34 16/.14);background:rgb(255 253 249/.62);color:var(--ink);font:400 16px/1.4 Figtree,system-ui,sans-serif}
+textarea{min-height:104px;resize:vertical}
+form :focus-visible{outline-color:var(--oak);outline-offset:1px;border-radius:12px}
+form .btn:focus-visible{border-radius:999px;outline-offset:3px}
+form p{margin:0;font-size:14px;color:var(--dim)}
 
-  /* TABS */
-  .tab-nav { display: flex; gap: 0; border: 1px solid var(--rule); border-radius: 6px 6px 0 0; overflow: hidden; margin: 2rem 0 0; }
-  .tab-btn {
-    flex: 1; background: #fff; border: none; border-right: 1px solid var(--rule);
-    padding: 0.85rem 0.5rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
-    color: var(--mid); cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif;
-  }
-  .tab-btn:last-child { border-right: none; }
-  .tab-btn.active { background: var(--slate); color: #fff; }
-  .tab-btn:hover:not(.active) { background: var(--warm); color: var(--slate); }
-  .tab-panels { border: 1px solid var(--rule); border-top: none; border-radius: 0 0 6px 6px; background: #fff; margin-bottom: 2rem; }
-  .tab-panel { display: none; padding: 2rem; }
-  .tab-panel.active { display: block; }
-  .tab-panel h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--slate); margin: 1.25rem 0 0.4rem; }
-  .tab-panel h4:first-child { margin-top: 0; }
-  .tab-panel p { font-size: 0.9rem; color: #444; margin-bottom: 0; }
+footer{background:rgb(251 246 237/.74);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:28px max(5vw,20px);font-size:15px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+footer .brand{color:var(--ink)}
+footer a:not(.brand){padding:8px 0;text-decoration:none}
+footer a:hover{text-decoration:underline}
 
-  /* MATRIX */
-  .matrix { width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 0.85rem; }
-  .matrix th { background: var(--slate); color: #fff; padding: 0.8rem 1rem; text-align: left; font-weight: 500; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
-  .matrix th:first-child { width: 140px; }
-  .matrix td { padding: 1rem; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.55; color: #3a3a3a; }
-  .matrix tr:last-child td { border-bottom: none; }
-  .matrix tr:nth-child(even) td { background: rgba(247,244,239,0.6); }
-  .matrix .tier-tag { font-family: 'DM Mono', monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; white-space: nowrap; }
-
-  /* RESEARCH */
-  .research-list { list-style: none; margin: 1.5rem 0; }
-  .research-list li { padding: 1.25rem 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 160px 1fr; gap: 1.5rem; align-items: start; }
-  .research-list li:last-child { border-bottom: none; }
-  .research-author { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent2); font-weight: 500; line-height: 1.4; }
-  .research-text { font-size: 0.9rem; color: #444; line-height: 1.6; }
-  .research-text strong { color: var(--slate); }
-
-  .refs-list { list-style: none; columns: 2; column-gap: 2rem; margin-top: 1.5rem; }
-  .refs-list li { font-size: 0.82rem; color: var(--mid); margin-bottom: 0.85rem; break-inside: avoid; line-height: 1.55; }
-  .refs-list em { font-style: italic; }
-
-  /* SCROLL STRIP */
-  .strat-strip-label {
-    font-family: 'DM Mono', monospace; font-size: 0.65rem;
-    letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--accent); margin: 3rem 0 0.75rem; display: block;
-  }
-  .strat-strip {
-    display: flex; gap: 1rem;
-    overflow-x: auto;
-    padding: 0.25rem 0 1.25rem;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: var(--rule) transparent;
-  }
-  .strat-strip::-webkit-scrollbar { height: 4px; }
-  .strat-strip::-webkit-scrollbar-track { background: transparent; }
-  .strat-strip::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
-  .sc {
-    flex: 0 0 240px; scroll-snap-align: start;
-    background: #fff; border: 1px solid var(--rule);
-    border-radius: 10px; padding: 1.25rem 1.25rem 1.4rem;
-    display: flex; flex-direction: column; gap: 0.5rem;
-  }
-  .sc:hover { border-color: var(--accent2); }
-  .sc-num { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); }
-  .sc h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: var(--slate); line-height: 1.3; margin: 0; }
-  .sc p { font-size: 0.82rem; color: var(--mid); line-height: 1.55; margin: 0; }
-
-  /* ════════════════════════════════════
-     THE RESPONSIBLE SYSTEM SECTION
-     ════════════════════════════════════ */
-  .rs-section {
-    padding: 5rem 2rem; max-width: 860px; margin: 0 auto;
-    border-top: 1px solid var(--rule);
-  }
-
-  .rs-inversion {
-    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
-    padding: 1.75rem 2rem; margin: 2rem 0 2.5rem;
-  }
-  .rs-inversion-label {
-    font-family: 'DM Mono', monospace; font-size: 0.65rem;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--accent); display: block; margin-bottom: 0.6rem;
-  }
-  .rs-inversion p { font-size: 0.95rem; color: #3a3a3a; line-height: 1.75; margin: 0; }
-
-  /* Legend */
-  .rs-legend { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 1.75rem; }
-  .rs-legend-item { display: flex; align-items: center; gap: 0.5rem; font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
-  .rs-legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-
-  /* Tier rows */
-  .rs-tier {
-    display: flex; align-items: stretch;
-    margin-bottom: 3px; cursor: pointer; border-radius: 6px;
-    overflow: hidden; transition: opacity 0.15s;
-  }
-  .rs-tier:hover { opacity: 0.93; }
-
-  .rs-badge {
-    width: 72px; flex-shrink: 0;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    padding: 1rem 0.5rem;
-    font-family: 'DM Mono', monospace; font-size: 0.6rem;
-    letter-spacing: 0.1em; text-transform: uppercase; gap: 3px;
-  }
-  .rs-badge-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; line-height: 1; display: block; }
-
-  .rs-body { flex: 1; padding: 1.1rem 1.4rem 1rem; }
-  .rs-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; line-height: 1.3; }
-  .rs-sub { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.06em; margin-bottom: 0.75rem; opacity: 0.65; }
-
-  .rs-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-  .rs-pill { font-family: 'Inter', sans-serif; font-size: 0.7rem; padding: 3px 9px; border-radius: 20px; }
-
-  .rs-chevron { display: flex; align-items: center; padding: 0 1rem; font-size: 1rem; opacity: 0.5; transition: transform 0.2s; flex-shrink: 0; }
-  .rs-tier.open .rs-chevron { transform: rotate(180deg); }
-
-  /* T1 teal */
-  .t1c { background: #0a3d2e; }
-  .t1c .rs-badge { background: #052419; color: #5dcaa5; }
-  .t1c .rs-title { color: #e1f5ee; }
-  .t1c .rs-sub { color: #9fe1cb; }
-  .t1c .rs-pill { background: #0f6e56; color: #9fe1cb; }
-  .t1c .rs-chevron { color: #5dcaa5; }
-
-  /* T2 slate-blue */
-  .t2c { background: #2a2560; }
-  .t2c .rs-badge { background: #1a1640; color: #afa9ec; }
-  .t2c .rs-title { color: #eeedfe; }
-  .t2c .rs-sub { color: #afa9ec; }
-  .t2c .rs-pill { background: #3c3489; color: #cecbf6; }
-  .t2c .rs-chevron { color: #afa9ec; }
-
-  /* T3 amber */
-  .t3c { background: #4a2c06; }
-  .t3c .rs-badge { background: #2e1b04; color: #ef9f27; }
-  .t3c .rs-title { color: #faeeda; }
-  .t3c .rs-sub { color: #ef9f27; }
-  .t3c .rs-pill { background: #854f0b; color: #fac775; }
-  .t3c .rs-chevron { color: #ef9f27; }
-
-  /* T4 coral */
-  .t4c { background: #4a1e0e; }
-  .t4c .rs-badge { background: #2e1208; color: #f0997b; }
-  .t4c .rs-title { color: #faece7; }
-  .t4c .rs-sub { color: #f0997b; }
-  .t4c .rs-pill { background: #993c1d; color: #f5c4b3; }
-  .t4c .rs-chevron { color: #f0997b; }
-
-  /* Detail panel — WHITE, matches site card style */
-  .rs-detail {
-    display: none;
-    background: #fff;
-    border: 1px solid var(--rule);
-    border-top: none;
-    border-radius: 0 0 8px 8px;
-    padding: 1.5rem 1.75rem 1.75rem;
-    margin-bottom: 3px;
-  }
-  .rs-detail.open { display: block; }
-  .rs-detail-label {
-    font-family: 'DM Mono', monospace; font-size: 0.65rem;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--mid); display: block; margin-bottom: 0.9rem;
-  }
-  .rs-detail ul { padding-left: 1.1rem; margin-bottom: 1rem; }
-  .rs-detail li { font-size: 0.9rem; color: #3a3a3a; line-height: 1.65; margin-bottom: 0.5rem; }
-  .rs-detail li strong { color: var(--slate); font-weight: 600; }
-  .rs-detail .gate-note {
-    border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 0.5rem;
-    font-style: italic; color: var(--mid); font-size: 0.85rem; line-height: 1.6;
-  }
-
-  /* Gate line */
-  .rs-gate { display: flex; align-items: center; gap: 0.75rem; padding: 4px 0; }
-  .rs-gate-line { flex: 1; height: 1px; background: var(--rule); }
-  .rs-gate-text { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); white-space: nowrap; }
-
-  /* FOOTER */
-  footer {
-    background: #0d0d0d; color: rgba(255,255,255,0.45);
-    text-align: center; padding: 2.5rem 2rem;
-    font-size: 0.78rem; letter-spacing: 0.06em;
-  }
-  footer strong { color: rgba(255,255,255,0.8); font-weight: 500; }
-
-  @media (max-width: 640px) {
-    .tier-strip { grid-template-columns: 1fr 1fr; }
-    .tier-cell:nth-child(2) { border-right: none; }
-    .tier-cell:nth-child(3), .tier-cell:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.1); }
-    .refs-list { columns: 1; }
-    .research-list li { grid-template-columns: 1fr; gap: 0.4rem; }
-    .matrix { font-size: 0.78rem; }
-    .matrix th:first-child { width: 100px; }
-    nav .nav-links { display: none; }
-    .rs-badge { width: 54px; }
-  }
+@media(max-width:860px){
+ .hero .wrap,.split,.talk .split{grid-template-columns:minmax(0,1fr)}
+ :root{--wash:linear-gradient(rgb(251 245 235/.9),rgb(251 245 235/.82) 45%,rgb(251 245 235/.4))}
+ .hero .say{padding-bottom:0}
+ .mybook{padding-top:20px}
+ .tome{height:auto;min-height:0;width:min(72vw,300px)}
+ .about{padding:24px 24px 22px}
+ .about h2{font-size:24px;margin-bottom:10px}
+ .about p{font-size:15.5px;line-height:1.5;margin-bottom:10px}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .who{grid-template-columns:minmax(0,1fr)}
+ .book .split{padding:32px 24px 30px}
+}
+@media(max-width:640px){
+ header nav a:not(.btn){display:none}
+ header .brand{font-size:19px;white-space:nowrap}
+ header .btn{padding:8px 14px;font-size:15px}
+ form .half{grid-column:1/-1}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .hero .say .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i data-n="room"></i><i data-n="board"></i><i data-n="hall"></i></div>
+<header><div class="wrap">
+  <a class="brand" href="#top">The Responsible School</a>
+  <nav aria-label="Main">
+    <a href="#framework">Framework</a>
+    <a href="#regulation">Regulation</a>
+    <a href="#book">The book</a>
+    <a class="btn" href="#contact">Request PD</a>
+  </nav>
+</div></header>
 
-<nav>
-  <span class="nav-brand">The Responsible School</span>
-  <ul class="nav-links">
-    <li><a href="#overview">Overview</a></li>
-    <li><a href="#school">School</a></li>
-    <li><a href="#admin">Administrators</a></li>
-    <li><a href="#teachers">Teachers</a></li>
-    <li><a href="#students">Students</a></li>
-    <li><a href="#matrix">Matrix</a></li>
-    <li><a href="#system">The System</a></li>
-    <li><a href="#research">Research</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <p class="hero-eyebrow">A School Management Framework</p>
-  <h1>The <em>Responsible</em> School</h1>
-  <p class="hero-sub">Responsibility is not a student behavior problem. It is a whole-institution commitment — shared by every tier, at every level, every day.</p>
-  <p class="hero-author">Developed by Michael Entrekin</p>
-  <div class="tier-strip">
-    <div class="tier-cell"><span class="tier-label">The Institution</span><span class="tier-name">The School</span><span class="tier-desc">Safe environment where learning can flourish</span></div>
-    <div class="tier-cell"><span class="tier-label">Leadership</span><span class="tier-name">Administrators</span><span class="tier-desc">Real-time functioning, safety, and culture</span></div>
-    <div class="tier-cell"><span class="tier-label">The Classroom</span><span class="tier-name">Teachers</span><span class="tier-desc">Modeling respect, rigor, and relationship</span></div>
-    <div class="tier-cell"><span class="tier-label">The Learner</span><span class="tier-name">Students</span><span class="tier-desc">Ownership of regulation, motivation, and behavior</span></div>
-  </div>
-</div>
-
-<!-- SECTION 1 — OVERVIEW -->
-<section id="overview">
-  <span class="section-eyebrow">Section 1 — Framework Overview</span>
-  <h2>One school. <em>Shared responsibility.</em></h2>
-  <p class="lead">The Responsible School is built on a single organizing principle: responsibility belongs to everyone, not only to students.</p>
-  <p>Every tier — the institution, its administrators, its teachers, and its students — carries a distinct set of obligations. When each fulfills its own, the conditions for safe, rigorous, and human learning emerge naturally. When any tier fails, the weight falls unfairly on those below it.</p>
-
-  <div class="cards">
-    <div class="card"><span class="card-num">The School</span><h4>Provide the conditions</h4><p>A safe, structured environment in which learning, growth, and responsibility can flourish for all members of the community.</p></div>
-    <div class="card"><span class="card-num">Administrators</span><h4>Sustain them daily</h4><p>Maintain real-time functioning, physical safety, and relational culture — and model the institutional values they expect from every adult in the building.</p></div>
-    <div class="card"><span class="card-num">Teachers</span><h4>Demonstrate them in practice</h4><p>Model respect, rigor, and relationship — understanding that what they demonstrate in every interaction is the curriculum students are actually receiving.</p></div>
-    <div class="card"><span class="card-num">Students</span><h4>Take ownership of themselves</h4><p>Develop responsibility to self, to others, and to the learning community they are part of — as a capacity built through experience, not demanded in advance.</p></div>
-  </div>
-
-  <div class="principle">
-    <strong>Core Principle</strong>
-    Bronfenbrenner (1979) demonstrated that proximal environments shape development more powerfully than individual traits. Schools that demand student responsibility without first providing its structural conditions have inverted the logic of accountability.
-  </div>
-
-  <h3>Three Dimensions of Student Responsibility</h3>
-  <p>Student responsibility is not a single demand. It unfolds across three dimensions, each reflecting a different relational orientation that develops over time.</p>
-  <div class="cards">
-    <div class="card"><span class="card-num">01 — Internal</span><h4>Responsibility to Self</h4><p>Self-regulation, motivation, effort, and honest self-assessment. The student who is responsible to self does not wait for external management.</p></div>
-    <div class="card"><span class="card-num">02 — Relational</span><h4>Responsibility to Others</h4><p>Respect, empathy, and consideration for the experience of peers and adults. Understanding that behavior has impact beyond oneself.</p></div>
-    <div class="card"><span class="card-num">03 — Collective</span><h4>Responsibility to Community</h4><p>Investment in the shared environment and culture of the school — protecting the conditions that make learning possible for everyone.</p></div>
-  </div>
-</section>
-
-<!-- SECTION 2 — THE SCHOOL -->
-<section id="school">
-  <span class="section-eyebrow">Section 2 — The Institution</span>
-  <h2>The School's <em>Responsibility</em></h2>
-  <p class="lead">Before any student can be held responsible for their behavior, the school itself must meet its foundational obligations.</p>
-  <p>A school that is structurally unsafe, inconsistently managed, or culturally incoherent cannot expect students or staff to function at their best. The institution's responsibility comes first — upstream of everything else. Research in ecological systems theory (Bronfenbrenner, 1979) and school climate research (Cohen et al., 2009) consistently shows that the structural and relational environment of a school is the single most powerful predictor of student behavior, staff retention, and academic outcomes.</p>
-
-  <div class="parent-callout">
-    <span class="parent-callout-label">Parent Partnership — Tier 1</span>
-    <p>The school's institutional responsibility extends to how it engages families. A school that communicates with parents only during crises has not met its foundational obligation. Proactive, consistent family communication — accessible to all caregivers regardless of language or schedule — is a structural commitment, not an afterthought to the discipline process.</p>
-  </div>
-
-  <div class="cards">
-    <div class="card"><span class="card-num">01</span><h4>Physical &amp; Psychological Safety</h4><p>Not merely the absence of violence — the presence of conditions in which the nervous system can move from threat-detection to learning.</p></div>
-    <div class="card"><span class="card-num">02</span><h4>Structural Clarity &amp; Consistency</h4><p>Inconsistency — more than strictness or permissiveness — produces student confusion and behavioral deterioration. Consistency is fairness made structural.</p></div>
-    <div class="card"><span class="card-num">03</span><h4>Equitable Access to Learning</h4><p>All students — regardless of ability, background, or behavioral history — must have genuine access to rigorous, meaningful instruction.</p></div>
-    <div class="card"><span class="card-num">04</span><h4>A Culture That Reflects Stated Values</h4><p>A school's culture is what it does repeatedly, not what it posts on banners. Lived practice must be consistent with stated values.</p></div>
-    <div class="card"><span class="card-num">05</span><h4>Tiered Support Structures</h4><p>Academic, behavioral, emotional, and developmental support for students who need more than the standard environment offers.</p></div>
-  </div>
-
-  <span class="strat-strip-label">In Practice — The School</span>
-  <div class="strat-strip">
-    <div class="sc"><span class="sc-num">01</span><h4>Audit discipline data by subgroup</h4><p>Disaggregate referrals and suspensions by race, disability status, and grade. Disparities are structural problems — not student problems.</p></div>
-    <div class="sc"><span class="sc-num">02</span><h4>Make expectations visible and teachable</h4><p>Post behavioral expectations in plain language in every space — and teach them explicitly at the start of the year, not just in a handbook.</p></div>
-    <div class="sc"><span class="sc-num">03</span><h4>Build tiered support into the schedule</h4><p>Designate protected time for Tier 2 and Tier 3 support so students in crisis aren't pulled from core instruction — they're supported alongside it.</p></div>
-    <div class="sc"><span class="sc-num">04</span><h4>Survey staff climate — and act</h4><p>A school that surveys staff and does nothing teaches adults the same lesson it teaches students: your voice doesn't matter here.</p></div>
-    <div class="sc"><span class="sc-num">05</span><h4>Name your values and live them</h4><p>Culture is not what's on the banner. Review policies, hiring practices, and discipline procedures annually against your stated values.</p></div>
-  </div>
-
-  <div class="principle">
-    <strong>Institutional Logic</strong>
-    Cohen et al. (2009) found school climate is the strongest school-level predictor of student behavior — stronger than any specific intervention. Chronic behavioral problems are institutional data, not just individual data.
-  </div>
-</section>
-
-<!-- SECTION 3 — ADMINISTRATORS -->
-<section id="admin">
-  <span class="section-eyebrow">Section 3 — Leadership</span>
-  <h2>The Administrator's <em>Responsibility</em></h2>
-  <p class="lead">Administrators are the connective tissue between what the school says it stands for and what actually happens in hallways, classrooms, and crisis moments.</p>
-  <p>Research on instructional leadership (Robinson et al., 2008) consistently identifies the principal's visible, daily engagement with teaching, learning, and culture as the most powerful school-level variable in student outcomes. Administrators who manage from a distance cannot sustain the cultural conditions the Responsible School requires. They cannot demand from teachers what they do not demonstrate themselves.</p>
-
-  <div class="parent-callout">
-    <span class="parent-callout-label">Parent Partnership — Tiers 2 &amp; 3</span>
-    <p>Administrators are responsible for ensuring parent engagement is substantive, not procedural. When a student's needs are escalating, the administrator personally facilitates the family conversation — not as a notification, but as a partnership. At Tier 3, the administrator sits at the table with the counselor, teacher, and family. Parents inform the plan; they do not simply receive it.</p>
-  </div>
-
-  <div class="cards">
-    <div class="card"><span class="card-num">Domain 1</span><h4>Real-Time Functioning</h4><p>Schedules that run, crises responded to promptly, a building in which teachers can teach without preventable disruption. Operational breakdown is a direct message about institutional seriousness.</p></div>
-    <div class="card"><span class="card-num">Domain 2</span><h4>Safety &amp; Crisis Response</h4><p>An administrator's response in a crisis — the speed, the calm, the clarity, the follow-through — defines the school's safety culture more than any policy document.</p></div>
-    <div class="card"><span class="card-num">Domain 3</span><h4>Culture &amp; Modeling</h4><p>Culture is what leaders do when they think no one is watching. The school's culture is the administrator's behavior, accumulated over time.</p></div>
-  </div>
-
-  <blockquote>"I looked into what you brought to me. Here's what happened."</blockquote>
-  <p>Nothing erodes school culture faster than administrative inconsistency. When a teacher reports a behavioral issue and hears nothing back, the message is clear: the administration does not prioritize what teachers face. Follow-through is culture — every time, without exception.</p>
-
-  <span class="strat-strip-label">In Practice — Administrators</span>
-  <div class="strat-strip">
-    <div class="sc"><span class="sc-num">01</span><h4>Do three classroom walkthroughs a day</h4><p>Not evaluative — relational. Five minutes in three classrooms signals that instruction matters and you're paying close attention.</p></div>
-    <div class="sc"><span class="sc-num">02</span><h4>Close the loop on every staff referral</h4><p>When a teacher brings a concern, respond — even if the answer is "I'm still working on it." Silence reads as indifference every time.</p></div>
-    <div class="sc"><span class="sc-num">03</span><h4>Eat lunch in the cafeteria weekly</h4><p>Visible presence during unstructured time communicates that you know and care about the full school day — not just the manageable parts.</p></div>
-    <div class="sc"><span class="sc-num">04</span><h4>Debrief incidents with the teacher</h4><p>After a disciplinary event, check in: what do they need? What context do they have? The teacher is a stakeholder in every outcome.</p></div>
-    <div class="sc"><span class="sc-num">05</span><h4>Model emotional regulation publicly</h4><p>"I need a moment before I respond." Staff and students are watching how you handle pressure — that's the standard you're setting.</p></div>
-    <div class="sc"><span class="sc-num">06</span><h4>Protect teacher planning time fiercely</h4><p>Every meeting scheduled during prep time is a statement about what you value. Guard instructional capacity as a structural priority.</p></div>
-  </div>
-
-  <div class="principle">
-    <strong>The Modeling Standard</strong>
-    Bandura (1977) established that children acquire behavioral standards primarily through observational learning. Every administrative response — composed or reactive, fair or arbitrary — is a live demonstration of the standard the school is building.
-  </div>
-</section>
-
-<!-- SECTION 4 — TEACHERS -->
-<section id="teachers">
-  <span class="section-eyebrow">Section 4 — The Classroom</span>
-  <h2>The Teacher's <em>Responsibility</em></h2>
-  <p class="lead">The teacher is the most proximate adult in a student's school day. What they model is the actual curriculum students are receiving, regardless of what the lesson plan says.</p>
-  <p>Bandura's social learning theory (1977) demonstrates that children acquire behavior primarily through observational learning — watching trusted adults navigate real situations in real time. A teacher who models calm authority, genuine intellectual curiosity, respectful disagreement, and recovery from error is teaching far more than their content area. Teacher responsibility in the Responsible School is organized around three domains: <strong>respect, rigor, and relationship.</strong></p>
-
-  <div class="parent-callout">
-    <span class="parent-callout-label">Parent Partnership — Tiers 1 &amp; 2</span>
-    <p>Teachers are often the first adult to notice when something has shifted for a student. At Tier 1, this means proactive, specific communication with families — not only when behavior deteriorates. At Tier 2, when the teacher-student relationship is strained or instruction isn't reaching a student, the teacher initiates the parent conversation before escalation, framing it as collaborative problem-solving rather than a report of failure.</p>
-  </div>
-
-  <div class="tab-nav">
-    <button class="tab-btn active" onclick="openTab('respect', event)">Modeling Respect</button>
-    <button class="tab-btn" onclick="openTab('rigor', event)">Modeling Rigor</button>
-    <button class="tab-btn" onclick="openTab('relationship', event)">Modeling Relationship</button>
-  </div>
-  <div class="tab-panels">
-    <div class="tab-panel active" id="tab-respect">
-      <p>Respect is an active, consistent, visible practice — addressing students by name, taking their questions seriously, disagreeing with behavior without dismissing dignity, and maintaining warmth toward students who have been difficult to like.</p>
-      <h4>Name the student — not the behavior</h4>
-      <p>In correction, address the student as a person first. Name the norm, not a judgment about who they are.</p>
-      <blockquote>"Marcus, in this classroom we keep our hands to ourselves."</blockquote>
-      <h4>Model respectful disagreement</h4>
-      <p>When students challenge rules, respond with the same level of respect you'd expect from them. Students learn how to disagree respectfully by watching adults do it — or fail to.</p>
-      <h4>Recover from your own mistakes publicly</h4>
-      <p>When a teacher acknowledges an error or apologizes to a student they've been unfair to, they model exactly the responsibility they are trying to build. This is not weakness — it is the most powerful modeling in the classroom.</p>
-    </div>
-    <div class="tab-panel" id="tab-rigor">
-      <p>Rigor is not difficulty for its own sake. It is the teacher's visible belief that students are capable of more than they currently demonstrate. Low expectations are not kind — they communicate that the teacher does not believe the student is worth genuine intellectual demand.</p>
-      <h4>Hold the expectation — and stay</h4>
-      <p>When a student refuses work or produces minimal effort, accepting it is not compassion. It is a vote against the student's potential.</p>
-      <blockquote>"This isn't your best. I know what your best looks like. Let's do this again."</blockquote>
-      <h4>Make thinking visible</h4>
-      <p>Model intellectual struggle out loud — including getting stuck, revising, and correcting. This demonstrates that effort and confusion are part of competence, not evidence against it.</p>
-      <h4>Don't rescue — scaffold</h4>
-      <p>Reducing cognitive demand (rescuing) is not the same as providing structural support to meet the original demand (scaffolding). Rigor requires knowing the difference and choosing accordingly.</p>
-    </div>
-    <div class="tab-panel" id="tab-relationship">
-      <p>Relationship is not a precondition for instruction — it is instruction's most essential substrate. Students who do not trust their teacher cannot take the academic and behavioral risks that learning requires.</p>
-      <h4>Invest disproportionately in the hardest students</h4>
-      <p>The students most difficult to like are almost always the students most in need of relationship. The teacher-student relationship is the most powerful protective factor for at-risk students — more than any program or intervention.</p>
-      <h4>Repair after conflict</h4>
-      <p>Follow up privately after a difficult moment — not to re-litigate, but to reconnect. The relationship is more durable than any single event.</p>
-      <blockquote>"Yesterday was hard. I want you to know — we're good. I still believe in you."</blockquote>
-      <h4>Be consistently warm, not occasionally warm</h4>
-      <p>Warmth that students can only access when they behave is not a relationship — it is a reward system. Consistent warmth, available even after failure, is the relational foundation that makes everything else work.</p>
+<main id="top">
+<section data-bg="room" class="hero"><div class="wrap">
+  <div class="say">
+    <h1>Responsibility starts with the adults.</h1>
+    <p class="lead">Students learn it from a school that lives it. The Responsible School is a whole-school framework that asks the institution, its leaders, and its teachers to go first.</p>
+    <div class="row">
+      <a class="btn" href="#contact">Bring PD to your school</a>
     </div>
   </div>
-
-  <p><strong>Hattie (2009)</strong> identifies the teacher-student relationship as one of the highest-effect variables in all of schooling (effect size 0.72). Rosenthal &amp; Jacobson (1968) demonstrated that teacher expectations directly shape student performance. Rigor is not a teaching strategy — it is an act of belief.</p>
-
-  <span class="strat-strip-label">In Practice — Teachers</span>
-  <div class="strat-strip">
-    <div class="sc"><span class="sc-num">01</span><h4>Greet every student at the door by name</h4><p>Two seconds of intentional acknowledgment at the threshold sets a relational tone that carries through the entire period.</p></div>
-    <div class="sc"><span class="sc-num">02</span><h4>Think aloud when you're stuck</h4><p>"I'm not sure how to approach this — let me think it through." Modeling intellectual struggle normalizes effort and demystifies expertise.</p></div>
-    <div class="sc"><span class="sc-num">03</span><h4>Correct the behavior, restore the relationship</h4><p>After a public correction, find a private moment: "We're good — I still expect great things from you." The relationship outlasts the incident.</p></div>
-    <div class="sc"><span class="sc-num">04</span><h4>Notice the student who isn't acting out</h4><p>Withdrawn, disengaged, quietly failing — these students need relational investment just as urgently. They're just harder to see.</p></div>
-    <div class="sc"><span class="sc-num">05</span><h4>Apologize when you get it wrong</h4><p>"I was unfair to you this morning. I'm sorry." Said publicly when warranted, this is the most powerful modeling of responsibility in the room.</p></div>
-    <div class="sc"><span class="sc-num">06</span><h4>Hold the standard — and scaffold to it</h4><p>Don't lower the expectation when a student struggles. Break the path into smaller steps and stay alongside them. That's rigor with relationship.</p></div>
-    <div class="sc"><span class="sc-num">07</span><h4>Give feedback on effort, not just outcome</h4><p>Dweck (2006) shows that process praise builds durable motivation. "You revised this three times — that's what growth looks like."</p></div>
-  </div>
-</section>
-
-<!-- SECTION 5 — STUDENTS -->
-<section id="students">
-  <span class="section-eyebrow">Section 5 — The Learner</span>
-  <h2>The Student's <em>Responsibility</em></h2>
-  <p class="lead">Student responsibility is the visible outcome of everything the school, its administrators, and its teachers have built. It is not a precondition for those things — it is their result.</p>
-  <p>Self-determination theory (Ryan &amp; Deci, 2000) identifies autonomy, competence, and relatedness as the three psychological needs whose satisfaction produces intrinsic motivation. These needs are not met through reward systems or behavior matrices. They are met through environments in which students experience genuine agency, believe they are capable, and feel they belong.</p>
-
-  <div class="parent-callout">
-    <span class="parent-callout-label">Parent Partnership — The Home Tier</span>
-    <p>Parents are the student's first and most enduring tier. Student responsibility is co-developed at home and at school — and the two environments must work in alignment. When a student struggles, the question is not what their child did, but what the school and the family can build together. A child who hears the same language, the same expectations, and the same encouragement at home and at school is more likely to internalize responsibility as identity rather than compliance.</p>
-  </div>
-
-  <div class="cards">
-    <div class="card"><span class="card-num">To Self</span><h4>Self-Regulation &amp; Intrinsic Motivation</h4><p>Managing internal states, initiating effort without prompting, assessing one's own work honestly, and seeking help as an act of self-responsibility — not weakness.</p></div>
-    <div class="card"><span class="card-num">To Others</span><h4>Respect, Empathy &amp; Repair</h4><p>Treating peers with dignity, acknowledging impact, navigating conflict without escalation, and repairing — not merely apologizing — when behavior has caused harm.</p></div>
-    <div class="card"><span class="card-num">To Community</span><h4>Protecting Shared Conditions</h4><p>Following norms because they serve the community (not to avoid consequences), contributing actively to the learning environment, and speaking up when something is wrong.</p></div>
-  </div>
-
-  <span class="strat-strip-label">In Practice — Students</span>
-  <div class="strat-strip">
-    <div class="sc"><span class="sc-num">01</span><h4>Name your state before you react</h4><p>Practice a one-sentence check-in: "I'm feeling ___ right now." Naming the emotion activates the prefrontal cortex and creates a pause before behavior.</p></div>
-    <div class="sc"><span class="sc-num">02</span><h4>Ask for help as a skill, not a rescue</h4><p>"I've tried two approaches and I'm stuck — can you point me toward what to try next?" That's self-responsible, not dependent.</p></div>
-    <div class="sc"><span class="sc-num">03</span><h4>Own the repair, not just the apology</h4><p>An apology acknowledges harm. A repair addresses it: "What do I need to do differently?" Students who repair relationships build trust — not just guilt.</p></div>
-    <div class="sc"><span class="sc-num">04</span><h4>Invest in the classroom even when it's hard</h4><p>Community is protected by everyone in it. Disengagement has impact. Participation is responsibility — not compliance.</p></div>
-    <div class="sc"><span class="sc-num">05</span><h4>Assess your own work before submitting</h4><p>Ask: "Is this my best effort?" Honest self-assessment is a skill — it reduces dependence on external evaluation and builds intrinsic standards.</p></div>
-    <div class="sc"><span class="sc-num">06</span><h4>Speak up when something is wrong</h4><p>Responsibility to community means acting on what you see — not just tolerating it. That takes courage and is worth teaching explicitly.</p></div>
-  </div>
-
-  <div class="principle">
-    <strong>Developmental, Not Punitive</strong>
-    Siegel (2012) shows self-regulation is built through co-regulation with attuned adults — not a capacity children either arrive with or lack. Ryan &amp; Deci (2000) confirm that external control systems undermine the very motivation they aim to produce.
-  </div>
-</section>
-
-<!-- SECTION 6 — MATRIX -->
-<section id="matrix">
-  <span class="section-eyebrow">Section 6 — Shared Dimensions</span>
-  <h2>Responsibility <em>Across All Four Tiers</em></h2>
-  <p class="lead">Each member of the school community carries responsibility across four dimensions. When these are named clearly at every tier, responsibility stops being something demanded only of students.</p>
-  <table class="matrix">
-    <thead>
-      <tr><th>Tier</th><th>To Self</th><th>To Others</th><th>To Culture</th><th>To Community</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><span class="tier-tag">The School</span></td><td>Institutional integrity — policies that match stated values</td><td>Dignity for every person within its walls; accessible, fair processes</td><td>Building and sustaining a coherent, consistent culture</td><td>Transparent accountability to families and public trust</td></tr>
-      <tr><td><span class="tier-tag">Administrators</span></td><td>Personal regulation and continued professional growth</td><td>Treating staff, students, and families as partners — not subordinates</td><td>Stewarding culture through daily visibility and follow-through</td><td>Ethical stewardship of public resources and honest representation of outcomes</td></tr>
-      <tr><td><span class="tier-tag">Teachers</span></td><td>Professional identity and honest self-assessment of instruction</td><td>Consistent warmth and respectful correction for every student</td><td>Shaping classroom culture through what they permit and model</td><td>Honest family communication and upholding professional ethics</td></tr>
-      <tr><td><span class="tier-tag">Parents</span></td><td>Awareness of their own emotional responses; modeling regulation at home</td><td>Respectful engagement with school staff; constructive advocacy for their child</td><td>Reinforcing school language and norms at home</td><td>Partnering in the school's shared mission</td></tr>
-      <tr><td><span class="tier-tag">Students</span></td><td>Self-regulation, intrinsic motivation, and honest self-assessment</td><td>Treating peers with dignity; acknowledging and repairing harm</td><td>Following shared norms because they serve the community</td><td>Understanding that education is a civic act with civic obligations</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- SECTION 7 — THE RESPONSIBLE SYSTEM -->
-<div class="rs-section" id="system">
-  <span class="section-eyebrow">Section 7 — The Responsible System</span>
-  <h2>A <em>tiered</em> accountability framework.</h2>
-  <p class="lead">Traditional multi-tiered systems — MTSS, PBIS, RTI — ask: <em>what does this student need?</em> The Responsible System asks first: <em>have we done our part?</em> Every tier is gated by adult accountability. Students reach individualized intervention only after the institution has verified its own fidelity at every level below.</p>
-
-  <div class="rs-inversion">
-    <span class="rs-inversion-label">The Inversion Principle</span>
-    <p>Every existing behavior framework begins with the student. The Responsible System begins with the adults — the institution, administrators, teachers, and families. No student is escalated to a higher tier until the adults responsible for their environment have been assessed and found to be meeting their obligations. Parents are named stakeholders at every tier, not recipients of decisions made without them.</p>
-  </div>
-
-  <div class="rs-legend">
-    <div class="rs-legend-item"><div class="rs-legend-dot" style="background:#0f6e56;"></div>Tier 1 — Universal adult fidelity</div>
-    <div class="rs-legend-item"><div class="rs-legend-dot" style="background:#534ab7;"></div>Tier 2 — Targeted adult response</div>
-    <div class="rs-legend-item"><div class="rs-legend-dot" style="background:#854f0b;"></div>Tier 3 — Intensive adult-led support</div>
-    <div class="rs-legend-item"><div class="rs-legend-dot" style="background:#993c1d;"></div>Tier 4 — Student-centered intervention</div>
-  </div>
-
-  <!-- TIER 1 -->
-  <div class="rs-tier t1c" id="row-t1" onclick="toggleTier('t1')">
-    <div class="rs-badge"><span class="rs-badge-num">1</span>Tier</div>
-    <div class="rs-body">
-      <div class="rs-title">Universal Fidelity — Institution, Staff &amp; Family</div>
-      <div class="rs-sub">All students &middot; 100% of adults &middot; Every day</div>
-      <div class="rs-pills">
-        <span class="rs-pill">Safe, consistent environment</span>
-        <span class="rs-pill">Expectations taught, not just posted</span>
-        <span class="rs-pill">Relationship-first classrooms</span>
-        <span class="rs-pill">Authoritative adult practice</span>
-        <span class="rs-pill">Staff emotional regulation modeled</span>
-        <span class="rs-pill">Family communication norms</span>
-        <span class="rs-pill">Equitable access to instruction</span>
+  <figure class="mybook">
+    <div class="stage">
+      <button type="button" class="tome" aria-label="What the book is about" aria-expanded="false" aria-controls="about-book" data-expand><img src="book-cover.jpg" width="900" height="1392" alt="Cover of The Responsible School: A new educational paradigm, by Michael Entrekin, MEd, LPC"></button>
+      <div class="glass about" id="about-book">
+        <h2>What this book sets out to do</h2>
+        <p>Nobody likes being managed, students included. Points, tiers, and rewards can win compliance, but they can’t teach responsibility.</p>
+        <p>This book traces how schools came to rely on them, what the research says students need instead, and how to build a school on respect, rigor, and relationship.</p>
+        <p>It starts with the adults, because students learn responsibility from the people who live it in front of them.</p>
       </div>
     </div>
-    <div class="rs-chevron">&#8964;</div>
-  </div>
-  <div class="rs-detail" id="t1">
-    <span class="rs-detail-label">What must be in place before any tier moves forward</span>
-    <ul>
-      <li><strong>School:</strong> Safe, structured environment; discipline data disaggregated by subgroup; values lived, not posted</li>
-      <li><strong>Administrators:</strong> Daily visible presence; consistent follow-through on every referral; staff climate monitored and acted upon</li>
-      <li><strong>Teachers:</strong> Warm-demander posture in every classroom; correcting behavior without dismissing dignity; modeling intellectual struggle</li>
-      <li><strong>Parents:</strong> Baseline communication established; family expectations shared; home and school aligned on language and norms</li>
-    </ul>
-    <div class="gate-note">Gate: No student is escalated to Tier 2 review until Tier 1 adult fidelity has been assessed. If adults are not meeting Tier 1 obligations, the response is adult support — not student intervention.</div>
-  </div>
+    <figcaption class="row"><button type="button" class="btn" id="expand" aria-expanded="false" aria-controls="about-book" data-expand>Expand</button><a class="btn" data-book href="#book">Buy the book</a></figcaption>
+  </figure>
+</div></section>
 
-  <div class="rs-gate"><div class="rs-gate-line"></div><div class="rs-gate-text">Adult fidelity checkpoint — required before escalation</div><div class="rs-gate-line"></div></div>
+<section data-bg="board" class="band" id="framework"><div class="wrap">
+  <div class="split"><div class="glass pad">
+  <h2>Each layer supports the next.</h2>
+  <p class="lead">When each group carries its own part, students have what they need to grow. When one doesn’t, the weight falls on those it was meant to support.</p>
+  <p class="more"><a href="framework.html">Read the full framework and its research</a></p>
+  </div>
+  <div class="layers">
+    <details name="layer" id="school" open>
+      <summary>The School <span>provides the conditions</span></summary>
+      <div class="in"><p>Before any student is held responsible, the school has to be safe, consistent, and fair. That comes first, upstream of everything else.</p>
+      <ul><li><b>Look at discipline data by subgroup</b>Disparities are structural problems, not student problems.</li><li><b>Teach expectations, don’t just post them</b>Start the year with them, in plain language, in every space.</li><li><b>Survey staff, then act on it</b>Asking and doing nothing teaches people their voice doesn’t count.</li></ul></div>
+    </details>
+    <details name="layer" id="administrators">
+      <summary>Administrators <span>sustain them daily</span></summary>
+      <div class="in"><p>Leaders connect what a school says it stands for with what happens in its hallways. Follow-through is culture.</p>
+      <ul><li><b>Visit three classrooms a day</b>Five relational minutes each, not an evaluation.</li><li><b>Close the loop on every referral</b>Silence reads as indifference, even when you’re still working on it.</li><li><b>Protect teacher planning time</b>Every meeting during prep says something about what you value.</li></ul></div>
+    </details>
+    <details name="layer" id="teachers">
+      <summary>Teachers <span>show them in practice</span></summary>
+      <div class="in"><p>What a teacher models is the curriculum students actually receive. The work comes down to respect, rigor, and relationship.</p>
+      <ul><li><b>Greet every student by name</b>Two seconds at the door sets the tone for the whole period.</li><li><b>Hold the standard and scaffold to it</b>Break the path into smaller steps and stay alongside.</li><li><b>Correct the behavior, restore the relationship</b>“We’re good. I still expect great things from you.”</li></ul></div>
+    </details>
+    <details name="layer" id="students">
+      <summary>Students <span>take ownership of themselves</span></summary>
+      <div class="in"><p>Student responsibility is the result of everything around it, not a precondition. It grows toward self, others, and community.</p>
+      <ul><li><b>Name your state before you react</b>“I’m feeling ___ right now” makes room for a choice.</li><li><b>Ask for help as a skill</b>“I’ve tried two approaches. What should I try next?”</li><li><b>Own the repair, not just the apology</b>“What do I need to do differently?”</li></ul></div>
+    </details>
+  </div>
+  </div>
+</div></section>
 
-  <!-- TIER 2 -->
-  <div class="rs-tier t2c" id="row-t2" onclick="toggleTier('t2')">
-    <div class="rs-badge"><span class="rs-badge-num">2</span>Tier</div>
-    <div class="rs-body">
-      <div class="rs-title">Targeted Adult Response — Administrator &amp; Teacher Adjustment</div>
-      <div class="rs-sub">~15–20% of students experiencing difficulty &middot; Adult-driven first</div>
-      <div class="rs-pills">
-        <span class="rs-pill">Admin debrief with teacher</span>
-        <span class="rs-pill">Classroom environment audit</span>
-        <span class="rs-pill">Instructional strategy review</span>
-        <span class="rs-pill">Relationship repair by adult</span>
-        <span class="rs-pill">Check-in / check-out by staff</span>
-        <span class="rs-pill">Parent partnership meeting</span>
-        <span class="rs-pill">Trauma-informed practice review</span>
-      </div>
+<section data-bg="hall" class="band ask"><div class="wrap glass">
+  <div class="two">
+    <div class="them"><small>Most behavior systems ask for</small><q>Compliance.</q></div>
+    <div class="us"><small>The Responsible School asks first</small><q>Have we done our part?</q></div>
+  </div>
+  <p class="lead">No student moves to a higher tier of intervention until the adults around them have checked their own practice. Families have a seat at every step.</p>
+</div></section>
+
+<section data-bg="hall" class="band reg" id="regulation"><div class="wrap">
+  <div class="glass pad">
+  <h2>A responsible school is a well-regulated school.</h2>
+  <p class="lead">Students come to school dysregulated. So do teachers. So do administrators. Stress, worry, and exhaustion come through the door with people of every age and title. That isn’t a character flaw. It’s where the work begins.</p>
+  <svg class="calm" viewBox="0 0 1120 120" preserveAspectRatio="none" role="img" aria-label="A jagged, restless line that gradually settles into a calm one."><path d="M0 74.9L4 87.7L8 92.2L12 89.1L16 81.4L20 72.7L24 66.2L28 63.2L32 63.0L36 63.2L40 61.2L44 55.3L48 46.2L52 36.0L56 28.5L60 27.0L64 33.4L68 46.9L72 64.7L76 82.0L80 94.4L84 98.8L88 94.5L92 83.3L96 68.9L100 55.4L104 46.0L108 41.9L112 42.4L116 45.4L120 48.4L124 49.7L128 49.1L132 47.9L136 48.3L140 52.0L144 59.8L148 70.4L152 81.4L156 89.4L160 91.7L164 86.9L168 75.8L172 61.3L176 46.9L180 36.2L184 31.5L188 33.2L192 39.9L196 48.8L200 57.3L204 63.4L208 66.5L212 67.4L216 67.7L220 68.6L224 71.0L228 74.1L232 76.6L236 76.4L240 72.5L244 64.6L248 54.1L252 43.6L256 35.7L260 32.8L264 35.7L268 43.6L272 54.4L276 65.4L280 73.8L284 78.3L288 78.5L292 75.5L296 71.0L300 66.8L304 63.7L308 61.8L312 60.4L316 58.4L320 55.2L324 50.8L328 46.1L332 42.8L336 42.3L340 45.6L344 52.4L348 61.4L352 70.6L356 77.7L360 81.0L364 79.9L368 75.0L372 67.8L376 60.4L380 54.3L384 50.6L388 49.3L392 49.7L396 50.9L400 52.0L404 52.7L408 53.3L412 54.6L416 57.1L420 61.1L424 66.2L428 71.3L432 75.0L436 76.1L440 74.0L444 69.0L448 62.1L452 54.9L456 49.0L460 45.8L464 45.5L468 47.9L472 51.8L476 56.2L480 60.0L484 62.8L488 64.5L492 65.5L496 66.3L500 67.2L504 68.1L508 68.4L512 67.7L516 65.4L520 61.7L524 57.0L528 52.3L532 48.7L536 47.2L540 48.1L544 51.3L548 56.0L552 61.0L556 65.3L560 68.1L564 69.2L568 68.6L572 67.0L576 65.0L580 63.1L584 61.3L588 59.8L592 58.3L596 56.6L600 54.7L604 53.1L608 52.2L612 52.3L616 53.9L620 56.7L624 60.4L628 64.1L632 67.1L636 68.8L640 68.8L644 67.2L648 64.6L652 61.5L656 58.7L660 56.5L664 55.3L668 54.8L672 54.9L676 55.4L680 56.0L684 56.9L688 58.0L692 59.4L696 61.1L700 63.0L704 64.7L708 65.9L712 66.2L716 65.3L720 63.6L724 61.2L728 58.6L732 56.4L736 55.0L740 54.5L744 55.0L748 56.1L752 57.6L756 59.2L760 60.6L764 61.7L768 62.5L772 63.0L776 63.3L780 63.4L784 63.2L788 62.6L792 61.6L796 60.3L800 58.8L804 57.4L808 56.4L812 56.0L816 56.3L820 57.1L824 58.4L828 59.8L832 61.2L836 62.2L840 62.8L844 62.9L848 62.6L852 62.1L856 61.4L860 60.7L864 60.0L868 59.3L872 58.7L876 58.2L880 57.9L884 57.8L888 58.1L892 58.6L896 59.3L900 60.1L904 60.9L908 61.6L912 61.9L916 62.0L920 61.7L924 61.2L928 60.6L932 60.0L936 59.5L940 59.1L944 58.8L948 58.7L952 58.8L956 59.0L960 59.3L964 59.6L968 60.0L972 60.3L976 60.6L980 60.9L984 61.0L988 60.9L992 60.7L996 60.5L1000 60.2L1004 59.9L1008 59.6L1012 59.4L1016 59.4L1020 59.4L1024 59.5L1028 59.7L1032 59.8L1036 60.0L1040 60.1L1044 60.2L1048 60.3L1052 60.3L1056 60.3L1060 60.2L1064 60.2L1068 60.1L1072 60.0L1076 59.9L1080 59.9L1084 59.9L1088 59.9L1092 59.9L1096 59.9L1100 60.0L1104 60.0L1108 60.0L1112 60.0L1116 60.0L1120 60.0" fill="none" stroke="#6b3a14" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+  </div>
+  <div class="who">
+    <div><h3>Students</h3><p>Dysregulation can look like defiance, shutdown, or distraction. A child borrows calm from a steady adult long before they can find it alone.</p></div>
+    <div><h3>Teachers</h3><p>A teacher running on empty can’t lend calm to anyone. They need time, backup, and leaders who follow through.</p></div>
+    <div><h3>Administrators</h3><p>A leader’s pressure reaches every hallway, and so does a leader’s composure. Regulation at the top steadies everyone else.</p></div>
+  </div>
+  <div class="split bowen glass">
+    <h3>Calm is contagious, and so is anxiety.</h3>
+    <div>
+      <p class="lead">Psychiatrist Murray Bowen saw the family as one emotional unit. Anxiety in one person moves through the rest, and people under stress grow more reactive. He also saw the way out: when one person can stay calm, think clearly, and remain connected, the whole system has a chance to settle. He called that capacity differentiation of self.</p>
+      <p>The Responsible School applies Bowen’s systems theory to the school. A student’s outburst is never read alone. We look at the system around it, and we start by steadying the adults.</p>
+      <p class="src">Bowen, M. (1978). <i>Family Therapy in Clinical Practice</i>. Jason Aronson.</p>
     </div>
-    <div class="rs-chevron">&#8964;</div>
   </div>
-  <div class="rs-detail" id="t2">
-    <span class="rs-detail-label">The adult asks first: what am I missing or not providing?</span>
-    <ul>
-      <li><strong>Administrators:</strong> Are schedules, transitions, and coverage creating avoidable disruption? Is the teacher adequately supported? Is administrative follow-through consistent?</li>
-      <li><strong>Teachers:</strong> Is instruction genuinely accessible? Is the teacher-student relationship intact? Has the expectation been modeled, or only stated?</li>
-      <li><strong>Parents:</strong> Is there context the school doesn't have? What does the child need from home to support emotional regulation and re-engagement?</li>
-    </ul>
-    <div class="gate-note">Gate: Student-level data is reviewed only after adult-tier adjustments have been documented and given adequate time to produce change.</div>
+</div></section>
+
+<section data-bg="room" class="band book" id="book"><div class="wrap split glass">
+  <div>
+    <h2>The book behind the framework</h2>
+    <blockquote>“Nobody likes being managed.”</blockquote>
   </div>
-
-  <div class="rs-gate"><div class="rs-gate-line"></div><div class="rs-gate-text">Adult adjustment documented and reviewed</div><div class="rs-gate-line"></div></div>
-
-  <!-- TIER 3 -->
-  <div class="rs-tier t3c" id="row-t3" onclick="toggleTier('t3')">
-    <div class="rs-badge"><span class="rs-badge-num">3</span>Tier</div>
-    <div class="rs-body">
-      <div class="rs-title">Intensive Adult-Led Support — Coordinated Care Team</div>
-      <div class="rs-sub">~5% of students &middot; Cross-disciplinary adult response</div>
-      <div class="rs-pills">
-        <span class="rs-pill">Student Support Team convened</span>
-        <span class="rs-pill">Counselor-led coordination</span>
-        <span class="rs-pill">Functional behavior assessment</span>
-        <span class="rs-pill">Environmental modification plan</span>
-        <span class="rs-pill">Parent as co-author of plan</span>
-        <span class="rs-pill">Admin personal check-in schedule</span>
-        <span class="rs-pill">External agency consultation</span>
-      </div>
-    </div>
-    <div class="rs-chevron">&#8964;</div>
+  <div>
+    <p class="lead">Points, tickets, and school stores can buy compliance while someone is watching. <i>The Responsible School</i> makes the case for something that lasts: schools where intrinsic motivation drives the outcomes.</p>
+    <p>Michael Entrekin, MEd, LPC, is an educator and licensed professional counselor who taught math and STEM in New Jersey public schools for twelve years.</p>
+    <a class="btn" data-book href="#book">Buy the book</a>
   </div>
-  <div class="rs-detail" id="t3">
-    <span class="rs-detail-label">Intensive adult coordination before individualized student programming</span>
-    <ul>
-      <li><strong>School:</strong> Student Support Team convened — counselor, administrator, teacher, and parent at the table as equal contributors, not passive recipients</li>
-      <li><strong>Administrators:</strong> Own the plan personally; build in scheduled check-ins; ensure resources are secured, not only promised</li>
-      <li><strong>Teachers:</strong> Implement environmental and instructional modifications with documented fidelity; communicate progress weekly</li>
-      <li><strong>Parents:</strong> Co-authors of the intervention plan — not notified of decisions made without them; wraparound home support identified and offered</li>
-    </ul>
-    <div class="gate-note">Gate: All adult-facing supports are active and documented. Only after this verification does the team assess whether individualized student-level programming is additionally warranted.</div>
+</div></section>
+
+<section data-bg="board" class="band pd" id="pd"><div class="wrap">
+  <div class="glass pad">
+  <h2>Professional development, in the right order</h2>
+  <p class="lead">Start with one phase or build through all four. Each comes with practical tools your staff can keep using.</p>
   </div>
+  <ol class="steps">
+    <li><h3>Audit the school</h3><p>An honest look at safety, consistency, and fairness before anything is asked of staff or students.</p></li>
+    <li><h3>Coach the leaders</h3><p>Administrators assess their own regulation, visibility, follow-through, and modeling.</p></li>
+    <li><h3>Train the teachers</h3><p>A full-day session on respect, rigor, and relationship. Staff practice for two weeks, then regroup to debrief.</p></li>
+    <li><h3>Teach the students</h3><p>A K–12 curriculum for self-regulation, motivation, and ownership, delivered once the adults have gone first.</p></li>
+  </ol>
+</div></section>
 
-  <div class="rs-gate"><div class="rs-gate-line"></div><div class="rs-gate-text">All adult tiers verified before student-level programming</div><div class="rs-gate-line"></div></div>
-
-  <!-- TIER 4 -->
-  <div class="rs-tier t4c" id="row-t4" onclick="toggleTier('t4')">
-    <div class="rs-badge"><span class="rs-badge-num">4</span>Tier</div>
-    <div class="rs-body">
-      <div class="rs-title">Student-Centered Intervention — Individualized Support</div>
-      <div class="rs-sub">~1–3% of students &middot; Adult scaffolding continues throughout</div>
-      <div class="rs-pills">
-        <span class="rs-pill">IEP / 504 / BIP if warranted</span>
-        <span class="rs-pill">Individual counseling</span>
-        <span class="rs-pill">Skills-based social-emotional learning</span>
-        <span class="rs-pill">Therapeutic or clinical referral</span>
-        <span class="rs-pill">Alternative placement review</span>
-        <span class="rs-pill">Wraparound family support</span>
-      </div>
-    </div>
-    <div class="rs-chevron">&#8964;</div>
+<section data-bg="hall" class="band talk" id="contact"><div class="wrap split">
+  <div class="glass pad">
+    <h2>Bring it to your school</h2>
+    <p class="lead">Tell Michael a little about your school and what you’re hoping to change. You’ll work out together where to start.</p>
+    <p>Prefer to write directly?<br><a class="mail" data-mail href="#contact"></a></p>
   </div>
-  <div class="rs-detail" id="t4">
-    <span class="rs-detail-label">Student programming — only reached after adult tiers are verified</span>
-    <ul>
-      <li>Individualized student-level intervention is legitimate and necessary at this tier — but only when the adult environment has been confirmed to be functioning with fidelity</li>
-      <li>Parents are legal and relational partners throughout; wraparound family support is standard, not optional or last-resort</li>
-      <li>Adult scaffolding does not end here — Tiers 1–3 remain active in parallel; Tier 4 adds, it does not replace</li>
-    </ul>
-    <div class="gate-note">The critical distinction from traditional MTSS: arriving at Tier 4 means the institution has already taken responsibility. The student is not the first point of intervention — they are the last.</div>
-  </div>
-</div>
+  <form id="pd-form">
+    <label class="half" for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label class="half" for="f-role">Your role<input id="f-role" name="role" autocomplete="organization-title"></label>
+    <label for="f-school">School or district<input id="f-school" name="school" autocomplete="organization" required></label>
+    <label for="f-topic">I’m interested in
+      <select id="f-topic" name="topic"><option>Not sure yet, let’s talk</option><option>School audit</option><option>Leadership coaching</option><option>Teacher professional development</option><option>Student curriculum</option><option>All four phases</option></select></label>
+    <label for="f-msg">What’s going on at your school?<textarea id="f-msg" name="message"></textarea></label>
+    <button class="btn" type="submit">Write the email</button>
+    <p id="f-note" role="status">This opens a ready-to-send message in your email app.</p>
+  </form>
+</div></section>
+</main>
 
-<!-- SECTION 8 — RESEARCH -->
-<section id="research">
-  <span class="section-eyebrow">Section 8 — Research Foundation</span>
-  <h2>The Research <em>Foundation</em></h2>
-  <p class="lead">Six research traditions, taken together, describe the conditions under which responsibility is developed rather than merely demanded.</p>
-
-  <ul class="research-list">
-    <li><span class="research-author">Bronfenbrenner<br>1979</span><div class="research-text"><strong>Ecological Systems Theory.</strong> Proximal environments — the daily microsystems a child inhabits — shape development more powerfully than any individual trait. Schools cannot demand developmental outcomes they have not provided developmental conditions for.</div></li>
-    <li><span class="research-author">Bandura<br>1977</span><div class="research-text"><strong>Social Learning Theory.</strong> Behavior, values, and standards of conduct are acquired primarily through observation of significant models. In a school, the most significant models are adults — and what they do carries more weight than anything they say.</div></li>
-    <li><span class="research-author">Ryan &amp; Deci<br>2000</span><div class="research-text"><strong>Self-Determination Theory.</strong> Intrinsic motivation is produced by the satisfaction of three basic psychological needs: autonomy, competence, and relatedness. External reward systems address none of these. The Responsible School builds conditions that meet all three structurally.</div></li>
-    <li><span class="research-author">Cohen et al.<br>2009</span><div class="research-text"><strong>School Climate Research.</strong> Positive school climate is the single strongest school-level predictor of student achievement, behavioral outcomes, and long-term educational attainment — stronger than any specific instructional program or behavioral intervention.</div></li>
-    <li><span class="research-author">Bryk &amp; Schneider<br>2002</span><div class="research-text"><strong>Relational Trust.</strong> Schools with high relational trust showed significantly greater gains in student achievement and far greater capacity for meaningful change. The Responsible School builds relational trust by making explicit what each tier is responsible for — and then holding each accountable for fulfilling it.</div></li>
-    <li><span class="research-author">Baumrind / Walker<br>1966 / 2009</span><div class="research-text"><strong>Authoritative Adult Practice.</strong> Adults who combine high warmth with high expectations consistently produce the strongest outcomes for student self-regulation, prosocial behavior, and academic engagement. This is the behavioral posture the Responsible School requires at every tier.</div></li>
-    <li><span class="research-author">Dreikurs &amp; Grey<br>1968</span><div class="research-text"><strong>Natural and Logical Consequences.</strong> Dreikurs argued that punishment teaches children to fear external authority, while consequences teach them to think. A <em>natural consequence</em> flows directly from the behavior itself — leaving a coat at home means being cold. A <em>logical consequence</em> is designed by adults to be related, respectful, and reasonable — a student who misuses materials loses access to them. The Responsible School applies this distinction consistently: consequences are connected to behavior and experienced as fair, not arbitrary.</div></li>
-    <li><span class="research-author">Fixsen et al.<br>2005</span><div class="research-text"><strong>Implementation Science.</strong> Evidence-based practices fail not because they are flawed, but because implementation fidelity is never established. The Responsible System's tier gates are a direct application of implementation fidelity logic — adults verify their own practice before escalating student-level response.</div></li>
-  </ul>
-
-  <h3>Selected References</h3>
-  <ul class="refs-list">
-    <li>Bandura, A. (1977). <em>Social learning theory.</em> Prentice Hall.</li>
-    <li>Baumrind, D. (1966). <em>Child Development, 37</em>(4), 887–907.</li>
-    <li>Bronfenbrenner, U. (1979). <em>The ecology of human development.</em> Harvard University Press.</li>
-    <li>Bryk, A. S., &amp; Schneider, B. (2002). <em>Trust in schools.</em> Russell Sage Foundation.</li>
-    <li>Cohen, J., et al. (2009). <em>Teachers College Record, 111</em>(1), 180–213.</li>
-    <li>Deci, E. L., et al. (1999). <em>Psychological Bulletin, 125</em>(6), 627–668.</li>
-    <li>Dreikurs, R., &amp; Grey, L. (1968). <em>Logical consequences: A new approach to discipline.</em> Meredith Press.</li>
-    <li>Dweck, C. S. (2006). <em>Mindset.</em> Random House.</li>
-    <li>Fixsen, D. L., et al. (2005). <em>Implementation research.</em> University of North Carolina.</li>
-    <li>Hattie, J. (2009). <em>Visible learning.</em> Routledge.</li>
-    <li>Hattie, J., &amp; Timperley, H. (2007). <em>Review of Educational Research, 77</em>(1), 81–112.</li>
-    <li>Leithwood, K., et al. (2004). <em>How leadership influences student learning.</em> Wallace Foundation.</li>
-    <li>Pianta, R. C. (1999). <em>Enhancing relationships between children and teachers.</em> APA.</li>
-    <li>Porges, S. W. (2011). <em>The polyvagal theory.</em> W.W. Norton.</li>
-    <li>Robinson, V. M. J., et al. (2008). <em>Educational Administration Quarterly, 44</em>(5), 635–674.</li>
-    <li>Rosenthal, R., &amp; Jacobson, L. (1968). <em>Pygmalion in the classroom.</em> Holt, Rinehart &amp; Winston.</li>
-    <li>Ryan, R. M., &amp; Deci, E. L. (2000). <em>American Psychologist, 55</em>(1), 68–78.</li>
-    <li>Siegel, D. J. (2012). <em>The developing mind</em> (2nd ed.). Guilford Press.</li>
-    <li>Thapa, A., et al. (2013). <em>Review of Educational Research, 83</em>(3), 357–385.</li>
-    <li>Walker, J. M. T. (2009). <em>Theory Into Practice, 48</em>(2), 122–129.</li>
-  </ul>
-</section>
-
-<footer>
-  <strong>The Responsible School</strong> — A School Management Framework<br>
-  Developed by Michael Entrekin
-</footer>
+<footer><div class="wrap">
+  <a class="brand" href="#top">The Responsible School</a>
+  <a href="framework.html">Full framework</a>
+  <a data-book href="#book">The book</a>
+  <a href="#contact">Contact</a>
+  <span>© Michael Entrekin</span>
+</div></footer>
 
 <script>
-  function openTab(name, e) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
-    e.target.classList.add('active');
-  }
+{
+// ---- The two things to edit ----
+const BOOK_URL = 'https://www.amazon.com/s?k=%22The+Responsible+School%22+Michael+Entrekin';
+const EMAIL = 'mrentrekin@gmail.com';
+// --------------------------------
 
-  function toggleTier(id) {
-    const detail = document.getElementById(id);
-    const row = document.getElementById('row-' + id);
-    const isOpen = detail.classList.contains('open');
-    document.querySelectorAll('.rs-detail').forEach(d => d.classList.remove('open'));
-    document.querySelectorAll('.rs-tier').forEach(t => t.classList.remove('open'));
-    if (!isOpen) {
-      detail.classList.add('open');
-      row.classList.add('open');
-    }
-  }
+const about = document.getElementById('about-book');
+const togglers = document.querySelectorAll('[data-expand]');
+const setAbout = open => {
+  about.classList.toggle('open', open);
+  togglers.forEach(b => b.setAttribute('aria-expanded', open));
+  document.getElementById('expand').textContent = open ? 'Close' : 'Expand';
+};
+togglers.forEach(b => b.addEventListener('click', () => setAbout(!about.classList.contains('open'))));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setAbout(false); });
+document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOK_URL; a.target = '_blank'; a.rel = 'noopener'; });
+const mail = document.querySelector('[data-mail]');
+mail.textContent = EMAIL;
+mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Professional development inquiry');
+
+// Open the matching layer from the picture or a direct link
+const openLayer = id => { const d = document.getElementById(id); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'center' }); } };
+if (location.hash) openLayer(location.hash.slice(1));
+
+document.getElementById('pd-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const body = [`Name: ${f.name}`, f.role && `Role: ${f.role}`, `School or district: ${f.school}`, `Interested in: ${f.topic}`, f.message && `\n${f.message}`].filter(Boolean).join('\n');
+  document.getElementById('f-note').textContent = `Your email app should be open now. If it isn’t, write to ${EMAIL}.`;
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Professional development: ' + f.school)}&body=${encodeURIComponent(body)}`;
+});
+}
+
+/* Show the background of whichever section crosses the middle of the screen */
+const layers = document.querySelectorAll('.bg i');
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) layers.forEach(l => l.classList.toggle('on', l.dataset.n === e.target.dataset.bg));
+}), {rootMargin: '-50% 0px -50% 0px'});
+document.querySelectorAll('[data-bg]').forEach(s => io.observe(s));
 </script>
 </body>
 </html>
