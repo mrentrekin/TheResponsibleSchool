@@ -26,9 +26,9 @@ body{margin:0;color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overf
 .bg{position:fixed;inset:0;height:100lvh;z-index:-1;pointer-events:none}
 .bg i{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;background:center/cover no-repeat}
 .bg i.on{opacity:1}
-.bg [data-n=room]{background-image:var(--wash),url(bg-room.webp?2);background-position:0 0,50% 60%;opacity:1}
-.bg [data-n=board]{background-image:linear-gradient(rgb(250 243 231/.12),rgb(250 243 231/.12)),url(bg-board.webp?3);background-position:0 0,40% 50%}
-.bg [data-n=hall]{background-image:linear-gradient(rgb(250 243 231/.06),rgb(250 243 231/.06)),url(bg-hall.webp?2);background-position:0 0,50% 42%}
+.bg [data-n=room]{background-image:var(--wash),url(bg-room.webp?5);background-position:0 0,50% 60%;opacity:1}
+.bg [data-n=board]{background-image:linear-gradient(rgb(250 243 231/.12),rgb(250 243 231/.12)),url(bg-board.webp?5);background-position:0 0,40% 50%}
+.bg [data-n=hall]{background-image:linear-gradient(rgb(250 243 231/.06),rgb(250 243 231/.06)),url(bg-hall.webp?4);background-position:0 0,50% 42%}
 h1,h2,h3,.brand,summary,blockquote,q{font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
 h1{font-size:clamp(40px,4.9vw,62px);letter-spacing:-.018em;margin:0 0 24px}
 h2{font-size:clamp(31px,3.3vw,42px);letter-spacing:-.012em;margin:0 0 18px}
@@ -40,7 +40,7 @@ img,svg{max-width:100%;height:auto;display:block}
 .band{padding:clamp(64px,9vw,130px) max(5vw,20px)}
 .lead{font-size:clamp(18px,1.5vw,20px);color:var(--dim)}
 /* Glass: clear cream, blurred, no frame */
-.glass,.steps li,details,.who>div,form{position:relative;background:linear-gradient(118deg,rgb(255 255 255/.6),rgb(255 255 255/.1) 14%,transparent 24%,transparent 58%,rgb(255 255 255/.34) 58.3%,rgb(255 255 255/.14) 67%,transparent 67.3%,transparent 69%,rgb(255 255 255/.26) 69.3%,rgb(255 255 255/.12) 72%,transparent 72.3%),rgb(252 246 236/.08);-webkit-backdrop-filter:contrast(.56) brightness(1.5) saturate(130%);backdrop-filter:contrast(.56) brightness(1.5) saturate(130%);box-shadow:0 28px 54px -20px rgb(52 34 16/.5),0 3px 12px rgb(52 34 16/.12),inset 0 16px 16px -14px #fff,inset 0 -14px 16px -14px rgb(255 255 255/.95),inset 14px 0 18px -16px rgb(255 255 255/.8),inset -14px 0 18px -16px rgb(255 255 255/.6),inset 0 -2px 5px -1px rgb(52 34 16/.35);border-radius:32px}
+.glass,.steps li,details,.who>div,form{position:relative;background:linear-gradient(118deg,rgb(255 255 255/.42),rgb(255 255 255/.06) 9%,transparent 14%,transparent 58%,rgb(255 255 255/.34) 58.3%,rgb(255 255 255/.14) 67%,transparent 67.3%,transparent 69%,rgb(255 255 255/.26) 69.3%,rgb(255 255 255/.12) 72%,transparent 72.3%),transparent;-webkit-backdrop-filter:brightness(1.13) saturate(110%);backdrop-filter:brightness(1.13) saturate(110%);box-shadow:0 28px 54px -20px rgb(52 34 16/.5),0 3px 12px rgb(52 34 16/.12),inset 0 9px 8px -8px #fff,inset 0 -9px 8px -8px rgb(255 255 255/.95),inset 9px 0 9px -9px rgb(255 255 255/.85),inset -9px 0 9px -9px rgb(255 255 255/.7),inset 0 -2px 5px -1px rgb(52 34 16/.35);border-radius:32px}
 .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,rgb(255 255 255/.95),rgb(255 255 255/.22) 24%,rgb(255 255 255/.1) 52%,rgb(255 255 255/.3) 80%,rgb(255 255 255/.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 
 :focus-visible{outline:2px solid var(--oak);outline-offset:4px;border-radius:4px}
@@ -51,7 +51,7 @@ header .wrap{display:flex;align-items:center;gap:8px 32px}
 header nav{display:flex;align-items:center;gap:30px;font-size:16px}
 header nav a:not(.btn){text-decoration:none;padding:10px 0}
 header nav a:not(.btn):hover{text-decoration:underline}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:999px;color:var(--ink);font:500 16px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,transform .15s;position:relative;background:linear-gradient(180deg,rgb(255 255 255/.8),rgb(255 255 255/.26) 48%,rgb(255 255 255/.04) 49%,rgb(255 255 255/.3));-webkit-backdrop-filter:contrast(.56) brightness(1.5) saturate(130%);backdrop-filter:contrast(.56) brightness(1.5) saturate(130%);border:0;box-shadow:0 12px 22px -10px rgb(52 34 16/.5),0 1px 4px rgb(52 34 16/.22),0 0 0 1px rgb(21 52 43/.16),inset 0 2px 1px #fff,inset 0 -8px 12px -8px #fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:999px;color:var(--ink);font:500 16px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,transform .15s;position:relative;background:linear-gradient(180deg,rgb(255 255 255/.8),rgb(255 255 255/.26) 48%,rgb(255 255 255/.04) 49%,rgb(255 255 255/.3));-webkit-backdrop-filter:brightness(1.13) saturate(110%);backdrop-filter:brightness(1.13) saturate(110%);border:0;box-shadow:0 12px 22px -10px rgb(52 34 16/.5),0 1px 4px rgb(52 34 16/.22),0 0 0 1px rgb(21 52 43/.16),inset 0 2px 1px #fff,inset 0 -8px 12px -8px #fff}
 .btn:hover{background-color:rgb(255 255 255/.5)}
 .btn:active{transform:scale(.98)}
 
@@ -142,7 +142,7 @@ form :focus-visible{outline-color:var(--oak);outline-offset:1px;border-radius:12
 form .btn:focus-visible{border-radius:999px;outline-offset:3px}
 form p{margin:0;font-size:14px;color:var(--dim)}
 
-footer{background:rgb(251 246 237/.4);-webkit-backdrop-filter:contrast(.56) brightness(1.5) saturate(130%);backdrop-filter:contrast(.56) brightness(1.5) saturate(130%);padding:28px max(5vw,20px);font-size:15px;color:var(--dim)}
+footer{background:rgb(251 246 237/.4);-webkit-backdrop-filter:brightness(1.13) saturate(110%);backdrop-filter:brightness(1.13) saturate(110%);padding:28px max(5vw,20px);font-size:15px;color:var(--dim)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 footer .brand{color:var(--ink)}
 footer a:not(.brand){padding:8px 0;text-decoration:none}
@@ -171,6 +171,7 @@ footer a:hover{text-decoration:underline}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* Clear glass: a soft halo keeps text readable over the photo */
+.steps p,.who p,.in li,form p{font-weight:500}
 .glass,.steps li,details,.who>div,form{text-shadow:0 0 3px rgb(255 251 243/.75),0 0 10px rgb(255 251 243/.7)}
 </style>
 </head>
